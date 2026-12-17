@@ -53,6 +53,10 @@ h1 em{color:var(--gold);font-style:italic}
 .mais{font-size:13px;color:var(--gold-light);background:none;border:0;cursor:pointer;text-align:left;padding:0;font-family:inherit}
 .detalhes{display:none}
 .detalhes.on{display:block}
+.solta{margin-top:10px;border:1.5px dashed var(--line);border-radius:12px;padding:14px;text-align:center;font-size:14px;color:var(--muted);cursor:pointer;transition:border-color .2s,background .2s}
+.solta strong{color:var(--gold-light)}
+.solta.sobre,.solta:hover{border-color:var(--gold);background:rgba(201,168,76,.06)}
+.solta.lendo{pointer-events:none;opacity:.75}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:12px;padding:15px 20px;font:700 16px 'DM Sans',sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .2s;position:relative;overflow:hidden}
 .btn:active{transform:scale(.98)}
 .btn-gold{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:#141006;box-shadow:0 8px 30px rgba(201,168,76,.25)}
@@ -183,10 +187,13 @@ footer a{color:var(--gold-light)}
             <input id="cidade" maxlength="60" placeholder="Ex.: Uberaba">
           </div>
         </div>
-        <button type="button" class="mais" id="maisBtn">+ Quer que ele use seus preços reais? Cole aqui (opcional)</button>
+        <button type="button" class="mais" id="maisBtn">+ Quer que ele use seus preços reais? Mande o cardápio ou cole aqui (opcional)</button>
         <div class="detalhes" id="detalhesBox">
           <label for="detalhes">Preços, serviços, horário, regras</label>
-          <textarea id="detalhes" maxlength="900" placeholder="Ex.: Pizza grande R$ 59, broto R$ 35. Entrega grátis acima de R$ 80. Aberto das 18h às 23h, fecha segunda."></textarea>
+          <div class="solta" id="solta" role="button" tabindex="0"><strong>📄 Enviar cardápio ou tabela de preços</strong><br>PDF ou foto, até 5 MB. Pode arrastar o arquivo aqui.</div>
+          <input type="file" id="arquivo" accept="application/pdf,image/*" hidden>
+          <label for="detalhes" style="margin-top:10px">Ou cole o texto</label>
+          <textarea id="detalhes" maxlength="4500" placeholder="Ex.: Pizza grande R$ 59, broto R$ 35. Entrega grátis acima de R$ 80. Aberto das 18h às 23h, fecha segunda."></textarea>
         </div>
         <div class="erro" id="erro"></div>
         <button class="btn btn-gold" type="submit">Criar meu atendente agora</button>
@@ -319,6 +326,40 @@ footer a{color:var(--gold-light)}
   }
 
   $('maisBtn').onclick = function(){ $('detalhesBox').classList.toggle('on'); };
+  // cardápio em PDF ou foto: a IA lê e preenche o campo de preços
+  var LER = 'https://n8n.dionefolador.com/webhook/ler-cardapio';
+  var solta = $('solta'), TXT_SOLTA = solta.innerHTML;
+  function lerArquivo(f){
+    if (!f) return;
+    var tipoOk = f.type === 'application/pdf' || /^image\//.test(f.type);
+    if (!tipoOk) { $('erro').textContent = 'Mande o cardápio em PDF ou foto.'; return; }
+    if (f.size > 5 * 1024 * 1024) { $('erro').textContent = 'Arquivo grande demais (máximo 5 MB).'; return; }
+    $('erro').textContent = '';
+    $('detalhesBox').classList.add('on');
+    solta.classList.add('lendo');
+    solta.innerHTML = '<strong>Lendo o cardápio...</strong><br>Leva uns 15 segundos.';
+    var leitor = new FileReader();
+    leitor.onloadend = function(){
+      fetch(LER, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ arquivo: String(leitor.result).split(',')[1], mimeType: f.type, negocio: $('negocio').value.trim() }) })
+        .then(function(r){ return r.json(); })
+        .then(function(d){
+          if (d.erro || !d.texto) { $('erro').textContent = d.erro || 'Não consegui ler esse arquivo. Cole os preços no campo.'; solta.innerHTML = TXT_SOLTA; return; }
+          $('detalhes').value = d.texto;
+          solta.innerHTML = '<strong>✅ Cardápio lido!</strong><br>Confira abaixo e toque em Criar meu atendente.';
+        })
+        .catch(function(){ $('erro').textContent = 'Não consegui ler agora. Tente de novo ou cole os preços no campo.'; solta.innerHTML = TXT_SOLTA; })
+        .then(function(){ solta.classList.remove('lendo'); });
+    };
+    leitor.readAsDataURL(f);
+  }
+  solta.onclick = function(){ $('arquivo').click(); };
+  solta.onkeydown = function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('arquivo').click(); } };
+  $('arquivo').onchange = function(){ lerArquivo(this.files[0]); this.value = ''; };
+  // aceita o arquivo solto em qualquer lugar da página (senão o navegador abre o PDF e sai do teste)
+  ['dragenter','dragover'].forEach(function(ev){ document.addEventListener(ev, function(e){ if (!e.dataTransfer || [].indexOf.call(e.dataTransfer.types, 'Files') < 0) return; e.preventDefault(); if (!dados) { $('detalhesBox').classList.add('on'); solta.classList.add('sobre'); } }); });
+  document.addEventListener('dragleave', function(e){ if (!e.relatedTarget) solta.classList.remove('sobre'); });
+  document.addEventListener('drop', function(e){ if (!e.dataTransfer || !e.dataTransfer.files.length) return; e.preventDefault(); solta.classList.remove('sobre'); if (dados) { $('erro').textContent = ''; } $('form').scrollIntoView({behavior:'smooth', block:'center'}); lerArquivo(e.dataTransfer.files[0]); });
+
   $('travaBtn').onclick = function(){ $('negocio').focus(); $('negocio').scrollIntoView({behavior:'smooth', block:'center'}); };
   $('subirBtn').onclick = function(e){ e.preventDefault(); $('negocio').focus(); $('form').scrollIntoView({behavior:'smooth', block:'center'}); };
 
