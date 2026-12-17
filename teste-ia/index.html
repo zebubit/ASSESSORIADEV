@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teste grátis: um atendente de IA com o nome do seu negócio | Zebubit</title>
+<meta name="description" content="Digite o nome do seu negócio e converse agora com um atendente de IA que vende, agenda e tira dúvidas 24h no WhatsApp. Teste grátis, sem cadastro.">
+<link rel="canonical" href="https://zebubit.com.br/teste-ia/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Testei uma IA que atende meus clientes sozinha 😳">
+<meta property="og:description" content="Digite o nome do seu negócio e converse com o seu atendente de IA agora. Grátis, sem cadastro.">
+<meta property="og:url" content="https://zebubit.com.br/teste-ia/">
+<meta property="og:image" content="https://zebubit.com.br/zebuoficial.jpg">
+<meta name="theme-color" content="#080808">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--dark:#080808;--card:#111317;--line:#23262d;--gold:#C9A84C;--gold-light:#E8C97A;--text:#EDE8DC;--muted:#A89880;--white:#FAF7F2;--zap:#25D366;--zap-dark:#128C7E}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{background:var(--dark);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.bg-glow{position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(60% 40% at 80% 0%,rgba(201,168,76,.16),transparent 70%),radial-gradient(50% 35% at 0% 30%,rgba(37,211,102,.08),transparent 70%)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:.5px}
+.logo img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.logo span b{color:var(--gold)}
+.nav-link{font-size:14px;color:var(--muted);text-decoration:none}
+.nav-link:hover{color:var(--gold-light)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;align-items:start;padding:28px 0 60px}
+.hero>div{min-width:0}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--gold-light);border:1px solid rgba(201,168,76,.35);padding:6px 12px;border-radius:99px;background:rgba(201,168,76,.06)}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--zap);box-shadow:0 0 0 4px rgba(37,211,102,.18)}
+h1{font-family:'Playfair Display',serif;font-size:clamp(32px,5.2vw,54px);line-height:1.08;margin:18px 0 14px;color:var(--white)}
+h1 em{color:var(--gold);font-style:italic}
+.sub{font-size:clamp(16px,2vw,18px);color:var(--muted);max-width:540px}
+.provas{display:flex;flex-wrap:wrap;gap:10px 18px;margin:20px 0 26px;font-size:14px;color:var(--text)}
+.provas span{display:flex;align-items:center;gap:6px}
+.provas span::before{content:"✓";color:var(--zap);font-weight:700}
+
+.form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:12px;max-width:540px}
+.form label{font-size:13px;color:var(--muted);display:block;margin-bottom:5px}
+.form input,.form select,.form textarea{width:100%;min-width:0;background:#0b0c0f;border:1px solid var(--line);color:var(--white);border-radius:11px;padding:13px 14px;font:inherit;font-size:16px;outline:none;transition:border-color .2s}
+.form textarea{resize:vertical;min-height:70px;font-size:15px}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--gold)}
+.linha{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mais{font-size:13px;color:var(--gold-light);background:none;border:0;cursor:pointer;text-align:left;padding:0;font-family:inherit}
+.detalhes{display:none}
+.detalhes.on{display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:12px;padding:15px 20px;font:700 16px 'DM Sans',sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .2s;position:relative;overflow:hidden}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:#141006;box-shadow:0 8px 30px rgba(201,168,76,.25)}
+.btn-gold::after{content:"";position:absolute;top:0;left:0;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-150%) skewX(-20deg);animation:brilho 3.2s ease-in-out infinite}
+@keyframes brilho{0%,60%{transform:translateX(-150%) skewX(-20deg)}100%{transform:translateX(350%) skewX(-20deg)}}
+.btn-zap{background:var(--zap);color:#04210f}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.erro{color:#ff8a7a;font-size:13px;min-height:1em}
+
+/* telefone */
+.fone{position:sticky;top:16px;background:#0b141a;border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 6px #15171c;display:flex;flex-direction:column;height:min(640px,82vh);min-height:480px}
+.fone-topo{background:#1f2c33;display:flex;align-items:center;gap:12px;padding:12px 14px}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold-light),var(--gold));color:#141006;display:grid;place-items:center;font-weight:700;font-size:17px;flex:none}
+.fone-topo .nome{font-weight:700;color:#e9edef;font-size:16px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fone-topo .st{font-size:12.5px;color:#8696a0}
+.fone-topo>div:nth-child(2){min-width:0;flex:1}
+.cont{font-size:11px;color:#8696a0;border:1px solid #2a3942;border-radius:99px;padding:3px 8px;flex:none}
+.msgs{flex:1;overflow-y:auto;padding:16px 12px;display:flex;flex-direction:column;gap:8px;background:#0b141a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='%23ffffff' fill-opacity='.025'%3E%3Ccircle cx='10' cy='10' r='2'/%3E%3Ccircle cx='50' cy='40' r='2'/%3E%3Ccircle cx='25' cy='65' r='1.5'/%3E%3C/g%3E%3C/svg%3E")}
+.b{max-width:84%;padding:8px 11px 6px;border-radius:10px;font-size:15px;line-height:1.42;color:#e9edef;white-space:pre-wrap;word-wrap:break-word;animation:entra .25s ease-out}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.b.bot{background:#202c33;align-self:flex-start;border-top-left-radius:2px}
+.b.eu{background:#005c4b;align-self:flex-end;border-top-right-radius:2px}
+.b.sis{align-self:center;background:#182229;color:#8696a0;font-size:12.5px;text-align:center;max-width:92%}
+.b .meta{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:3px;font-size:11px;color:#8696a0}
+.ouvir{background:none;border:0;color:var(--gold-light);font:600 11.5px 'DM Sans',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:3px;padding:0}
+.digitando{align-self:flex-start;background:#202c33;border-radius:10px;padding:12px 14px;display:flex;gap:4px}
+.digitando i{width:7px;height:7px;border-radius:50%;background:#8696a0;animation:pula 1.2s infinite}
+.digitando i:nth-child(2){animation-delay:.15s}.digitando i:nth-child(3){animation-delay:.3s}
+@keyframes pula{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.chips{display:flex;gap:6px;padding:8px 10px 0;overflow-x:auto;background:#0b141a;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;background:#1f2c33;border:1px solid #2a3942;color:#e9edef;border-radius:99px;padding:7px 12px;font:500 13px 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--gold)}
+.barra{display:flex;gap:8px;padding:10px;background:#0b141a;align-items:center}
+.barra input{flex:1;min-width:0;background:#2a3942;border:0;border-radius:22px;padding:12px 16px;color:#e9edef;font:16px 'DM Sans',sans-serif;outline:none}
+.redondo{width:46px;height:46px;flex:none;border-radius:50%;border:0;background:var(--zap-dark);color:#fff;display:grid;place-items:center;cursor:pointer}
+.redondo svg{width:21px;height:21px}
+.redondo.gravando{background:#e5484d;animation:pulsa 1s infinite}
+@keyframes pulsa{50%{box-shadow:0 0 0 8px rgba(229,72,77,.25)}}
+.trava{position:absolute;inset:0;background:rgba(8,8,8,.82);display:grid;place-items:center;text-align:center;padding:30px;backdrop-filter:blur(3px);z-index:2}
+.trava p{color:var(--text);margin-bottom:16px}
+.trava.off{display:none}
+.fone-wrap{position:relative}
+
+.cta-fim{display:none;margin-top:14px;background:linear-gradient(135deg,rgba(37,211,102,.12),rgba(201,168,76,.1));border:1px solid rgba(37,211,102,.35);border-radius:16px;padding:16px;gap:10px}
+.cta-fim.on{display:grid}
+.cta-fim strong{color:var(--white);font-size:16px}
+.cta-fim .acoes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cta-fim .btn{padding:12px 10px;font-size:14.5px}
+
+section{padding:70px 0}
+h2{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,40px);color:var(--white);line-height:1.15;margin-bottom:12px}
+h2 em{color:var(--gold);font-style:italic}
+.lead{color:var(--muted);max-width:640px;margin-bottom:34px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card .n{font-family:'Playfair Display',serif;color:var(--gold);font-size:30px;line-height:1}
+.card h3{color:var(--white);font-size:18px;margin:10px 0 6px}
+.card p{color:var(--muted);font-size:15px}
+.faz{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.faz div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:15px}
+.faz b{display:block;color:var(--white);margin-bottom:4px}
+.faz span{color:var(--muted);font-size:14px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;color:var(--white);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--gold)}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:8px;font-size:15px}
+.final{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:44px 22px}
+.final .btn{margin:8px 5px 0}
+footer{padding:34px 0 90px;text-align:center;color:var(--muted);font-size:14px}
+footer a{color:var(--gold-light)}
+.fab{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:var(--zap);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:20}
+.fab svg{width:28px;height:28px;fill:#fff}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.rv.on{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:28px}
+  .fone{position:relative;top:0;height:70vh;min-height:460px}
+  .grid3{grid-template-columns:1fr}
+  .faz{grid-template-columns:1fr 1fr}
+}
+@media (max-width:420px){
+  .linha{grid-template-columns:1fr}
+  .faz{grid-template-columns:1fr}
+  .cta-fim .acoes{grid-template-columns:1fr}
+  .wrap{padding:0 16px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+
+<div class="wrap">
+  <nav>
+    <a class="logo" href="https://zebubit.com.br"><img src="/zebuoficial.webp" alt="Zebubit" width="34" height="34"><span>ZEBU<b>BIT</b></span></a>
+    <a class="nav-link" href="/atendente-ia/">Atendente de IA no WhatsApp →</a>
+  </nav>
+
+  <div class="hero">
+    <div>
+      <span class="tag"><i></i> Teste grátis, sem cadastro</span>
+      <h1>Converse agora com o <em>atendente de IA</em> do seu negócio</h1>
+      <p class="sub">Digite o nome da sua empresa e em 5 segundos ele começa a atender como se trabalhasse aí há anos. Faça o papel do cliente: peça preço, marque horário, mande áudio.</p>
+      <div class="provas"><span>Responde em segundos</span><span>Entende áudio</span><span>Agenda e monta pedido</span><span>24 horas</span></div>
+
+      <form class="form" id="form" autocomplete="off">
+        <div>
+          <label for="negocio">Nome do seu negócio</label>
+          <input id="negocio" maxlength="80" placeholder="Ex.: Pizzaria Bella Napoli" required>
+        </div>
+        <div class="linha">
+          <div>
+            <label for="tipo">O que vocês fazem</label>
+            <input id="tipo" list="tipos" maxlength="80" placeholder="Ex.: pizzaria">
+            <datalist id="tipos">
+              <option>pizzaria</option><option>hamburgueria</option><option>restaurante</option><option>doceria e confeitaria</option>
+              <option>barbearia</option><option>salão de beleza</option><option>clínica de estética</option><option>clínica odontológica</option>
+              <option>clínica veterinária</option><option>pet shop</option><option>academia</option><option>imobiliária</option>
+              <option>loja de roupas</option><option>oficina mecânica</option><option>escola</option><option>advocacia</option>
+            </datalist>
+          </div>
+          <div>
+            <label for="cidade">Cidade</label>
+            <input id="cidade" maxlength="60" placeholder="Ex.: Uberaba">
+          </div>
+        </div>
+        <button type="button" class="mais" id="maisBtn">+ Quer que ele use seus preços reais? Cole aqui (opcional)</button>
+        <div class="detalhes" id="detalhesBox">
+          <label for="detalhes">Preços, serviços, horário, regras</label>
+          <textarea id="detalhes" maxlength="900" placeholder="Ex.: Pizza grande R$ 59, broto R$ 35. Entrega grátis acima de R$ 80. Aberto das 18h às 23h, fecha segunda."></textarea>
+        </div>
+        <div class="erro" id="erro"></div>
+        <button class="btn btn-gold" type="submit">Criar meu atendente agora</button>
+      </form>
+    </div>
+
+    <div>
+      <div class="fone-wrap">
+        <div class="fone">
+          <div class="fone-topo">
+            <div class="av" id="av">?</div>
+            <div><div class="nome" id="nomeTopo">Seu negócio</div><div class="st" id="status">aguardando você</div></div>
+            <span class="cont" id="cont">IA</span>
+          </div>
+          <div class="msgs" id="msgs"></div>
+          <div class="chips" id="chips"></div>
+          <div class="barra">
+            <input id="campo" placeholder="Mensagem" maxlength="600" disabled>
+            <button class="redondo" id="mic" type="button" aria-label="Gravar áudio" title="Segure ou toque para gravar áudio" disabled>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"/></svg>
+            </button>
+            <button class="redondo" id="enviar" type="button" aria-label="Enviar" disabled>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="trava" id="trava">
+          <div><p>Preencha o nome do seu negócio ao lado<br>e o atendente aparece aqui.</p>
+          <button class="btn btn-gold" type="button" id="travaBtn">Começar</button></div>
+        </div>
+      </div>
+
+      <div class="cta-fim" id="ctaFim">
+        <strong>Gostou? Esse atendente pode estar no seu WhatsApp ainda esta semana.</strong>
+        <div class="acoes">
+          <a class="btn btn-zap" id="zapBtn" href="https://wa.me/5534993421500" target="_blank" rel="noopener">Quero no meu WhatsApp</a>
+          <button class="btn btn-ghost" id="shareBtn" type="button">Mostrar pra um amigo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2 class="rv">Como funciona <em>de verdade</em></h2>
+    <p class="lead rv">O que você testou aqui é a mesma inteligência que colocamos no WhatsApp, no site e na bio dos nossos clientes. A diferença é que no seu ela aprende tudo do seu negócio.</p>
+    <div class="grid3">
+      <div class="card rv"><div class="n">1</div><h3>Ela aprende seu negócio</h3><p>Cardápio, preços, horários, endereço, regras de entrega e as perguntas que seus clientes mais fazem.</p></div>
+      <div class="card rv"><div class="n">2</div><h3>Atende sozinha, 24h</h3><p>Responde em segundos, por texto ou áudio, no tom da sua marca. Sem cliente esperando nem venda perdida de madrugada.</p></div>
+      <div class="card rv"><div class="n">3</div><h3>Te chama quando precisa</h3><p>Pedido fechado, agendamento ou assunto delicado: você recebe o resumo e assume a conversa.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2 class="rv">O que ela <em>faz por você</em></h2>
+    <div class="faz rv">
+      <div><b>Tira dúvidas</b><span>Preço, horário, endereço, formas de pagamento.</span></div>
+      <div><b>Agenda</b><span>Pega nome, serviço, dia e hora e confirma.</span></div>
+      <div><b>Monta pedido</b><span>Itens, total, entrega ou retirada.</span></div>
+      <div><b>Entende áudio</b><span>O cliente fala, ela entende e responde.</span></div>
+      <div><b>Vende</b><span>Sugere, contorna objeção e fecha.</span></div>
+      <div><b>Fala outros idiomas</b><span>Turista ou cliente de fora atendido igual.</span></div>
+      <div><b>Tem trava</b><span>Não entra em loop com robô nem gasta à toa.</span></div>
+      <div><b>Passa pro humano</b><span>Você assume quando quiser.</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap" style="max-width:780px">
+    <h2 class="rv">Perguntas <em>rápidas</em></h2>
+    <details><summary>Os preços que ela falou no teste são reais?</summary><p>Se você não colou seus preços, ela cria exemplos típicos do seu ramo e avisa que são exemplos. No atendente de verdade ela usa só as suas informações.</p></details>
+    <details><summary>Preciso trocar meu número de WhatsApp?</summary><p>Não necessariamente. A gente vê com você o melhor jeito: no seu número atual, num número só para atendimento, no site ou no link da bio.</p></details>
+    <details><summary>E se o cliente quiser falar com uma pessoa?</summary><p>Ela avisa você na hora com o resumo da conversa, e você assume de onde ela parou.</p></details>
+    <details><summary>Quanto custa?</summary><p>Depende do tamanho do negócio e de onde ela vai atender. Chama no WhatsApp que a gente te passa certinho, sem compromisso.</p></details>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="final rv">
+      <h2>Seu cliente manda mensagem às 23h.<br><em>Quem responde?</em></h2>
+      <p class="lead" style="margin:0 auto 10px">Teste agora com o nome do seu negócio, ou fale direto com a gente.</p>
+      <a class="btn btn-gold" href="#topo" id="subirBtn">Testar com o meu negócio</a>
+      <a class="btn btn-zap" href="https://wa.me/5534993421500?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20teste%20e%20quero%20um%20atendente%20de%20IA%20no%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Zebubit Assessoria · Desenvolvido por <a href="https://zebubit.com.br" target="_blank" rel="noopener">Zebubit Assessoria</a>
+</footer>
+
+<a class="fab" href="https://wa.me/5534993421500?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20teste%20do%20atendente%20de%20IA." target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.519 5.26l-.999 3.648 3.97-1.027z"/></svg>
+</a>
+
+<script>
+(function(){
+  var API = 'https://n8n.dionefolador.com/webhook/teste-atendente';
+  var WA = '5534993421500';
+  var $ = function(id){ return document.getElementById(id); };
+  var sessao = 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  var historico = [];
+  var dados = null;
+  var ocupado = false;
+  var enviadas = 0;
+
+  // pré-preenche pelo link compartilhado (?n=Nome&t=tipo&c=cidade)
+  var q = new URLSearchParams(location.search);
+  if (q.get('n')) $('negocio').value = q.get('n').slice(0, 80);
+  if (q.get('t')) $('tipo').value = q.get('t').slice(0, 80);
+  if (q.get('c')) $('cidade').value = q.get('c').slice(0, 60);
+
+  $('maisBtn').onclick = function(){ $('detalhesBox').classList.toggle('on'); };
+  $('travaBtn').onclick = function(){ $('negocio').focus(); $('negocio').scrollIntoView({behavior:'smooth', block:'center'}); };
+  $('subirBtn').onclick = function(e){ e.preventDefault(); $('negocio').focus(); $('form').scrollIntoView({behavior:'smooth', block:'center'}); };
+
+  function hora(){ var d = new Date(); return ('0'+d.getHours()).slice(-2) + ':' + ('0'+d.getMinutes()).slice(-2); }
+  function rolar(){ var m = $('msgs'); m.scrollTop = m.scrollHeight; }
+
+  function bolha(txt, quem){
+    var b = document.createElement('div');
+    b.className = 'b ' + quem;
+    var t = document.createElement('span'); t.textContent = txt; b.appendChild(t);
+    if (quem !== 'sis') {
+      var meta = document.createElement('div'); meta.className = 'meta';
+      if (quem === 'bot' && 'speechSynthesis' in window) {
+        var o = document.createElement('button'); o.className = 'ouvir'; o.type = 'button'; o.textContent = '▶ Ouvir';
+        o.onclick = function(){ falar(txt); };
+        meta.appendChild(o);
+      }
+      var h = document.createElement('span'); h.textContent = hora() + (quem === 'eu' ? ' ✓✓' : ''); meta.appendChild(h);
+      b.appendChild(meta);
+    }
+    $('msgs').appendChild(b); rolar();
+    return b;
+  }
+
+  function falar(txt){
+    try {
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(txt.replace(/\(valor de exemplo\)/gi, ''));
+      u.lang = 'pt-BR'; u.rate = 1.05;
+      var vs = speechSynthesis.getVoices().filter(function(v){ return /pt(-|_)BR/i.test(v.lang); });
+      var pref = vs.filter(function(v){ return /Luciana|Francisca|Google|Natural/i.test(v.name); })[0] || vs[0];
+      if (pref) u.voice = pref;
+      speechSynthesis.speak(u);
+    } catch(e){}
+  }
+  if ('speechSynthesis' in window) speechSynthesis.getVoices();
+
+  var dig = null;
+  function digitando(on){
+    if (on && !dig) { dig = document.createElement('div'); dig.className = 'digitando'; dig.innerHTML = '<i></i><i></i><i></i>'; $('msgs').appendChild(dig); rolar(); $('status').textContent = 'digitando...'; }
+    if (!on && dig) { dig.remove(); dig = null; $('status').textContent = 'online'; }
+  }
+
+  function chips(lista){
+    var c = $('chips'); c.innerHTML = '';
+    lista.forEach(function(t){
+      var b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.textContent = t;
+      b.onclick = /udio/.test(t) ? function(){ alternarGravacao(); } : function(){ enviar(t); };
+      c.appendChild(b);
+    });
+  }
+
+  function linkZap(){
+    var m = 'Olá! Testei o atendente de IA na página da Zebubit com o nome do meu negócio' + (dados && dados.negocio ? ' (' + dados.negocio + ')' : '') + ' e quero colocar no meu WhatsApp.';
+    return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(m);
+  }
+
+  function mostrarCTA(){
+    $('zapBtn').href = linkZap();
+    $('ctaFim').classList.add('on');
+  }
+
+  $('shareBtn').onclick = function(){
+    var url = 'https://zebubit.com.br/teste-ia/';
+    var txt = 'Testei uma IA que atende os clientes sozinha 😳 Coloca o nome do seu negócio e conversa com ela:';
+    if (navigator.share) { navigator.share({ title: 'Atendente de IA', text: txt, url: url }).catch(function(){}); }
+    else { window.open('https://wa.me/?text=' + encodeURIComponent(txt + ' ' + url), '_blank', 'noopener'); }
+  };
+
+  $('form').onsubmit = function(e){
+    e.preventDefault();
+    var n = $('negocio').value.trim();
+    if (n.length < 2) { $('erro').textContent = 'Digite o nome do seu negócio.'; $('negocio').focus(); return; }
+    $('erro').textContent = '';
+    dados = { negocio: n, tipo: $('tipo').value.trim(), cidade: $('cidade').value.trim(), detalhes: $('detalhes').value.trim() };
+    historico = []; enviadas = 0;
+    sessao = 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    $('msgs').innerHTML = '';
+    $('nomeTopo').textContent = n;
+    $('av').textContent = n.charAt(0).toUpperCase();
+    $('status').textContent = 'online';
+    $('cont').textContent = 'IA ativa';
+    $('trava').classList.add('off');
+    ['campo','mic','enviar'].forEach(function(id){ $(id).disabled = false; });
+    bolha('Você agora é o CLIENTE. O atendente é da ' + n + '. Pergunte preço, marque horário ou mande um áudio.', 'sis');
+    var oi = 'Oi! Aqui é da ' + n + ' 😊 Como posso te ajudar?';
+    historico.push({ role: 'assistant', content: oi });
+    setTimeout(function(){ bolha(oi, 'bot'); }, 350);
+    chips(['Quanto custa?', 'Vocês abrem hoje?', 'Quero fazer um pedido', 'Tem horário amanhã?', 'Sou o dono, como coloco isso no meu WhatsApp?']);
+    if (window.innerWidth < 900) $('msgs').closest('.fone-wrap').scrollIntoView({behavior:'smooth', block:'start'});
+    else $('campo').focus();
+  };
+
+  function enviar(texto, audio, mime){
+    if (ocupado || !dados) return;
+    texto = (texto || '').trim();
+    if (!texto && !audio) return;
+    ocupado = true;
+    var minha = audio ? bolha('🎤 Áudio enviado', 'eu') : bolha(texto, 'eu');
+    $('campo').value = '';
+    digitando(true);
+    var corpo = { sessao: sessao, negocio: dados.negocio, tipo: dados.tipo, cidade: dados.cidade, detalhes: dados.detalhes, mensagem: texto, historico: historico.slice(-12) };
+    if (audio) { corpo.audio = audio; corpo.mimeType = mime; }
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) })
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        digitando(false);
+        if (d.transcricao) { minha.firstChild.textContent = '🎤 ' + d.transcricao; texto = d.transcricao; }
+        if (texto) historico.push({ role: 'user', content: texto });
+        historico.push({ role: 'assistant', content: d.resposta });
+        bolha(d.resposta, 'bot');
+        enviadas++;
+        if (typeof d.restantes === 'number' && d.restantes > 0) $('cont').textContent = d.restantes + ' msgs';
+        if (d.mostrarWhats || d.querZebubit || enviadas >= 3) mostrarCTA();
+        if (enviadas === 1) chips(['Mandar áudio 🎤', 'Aceita Pix?', 'Faz entrega?', 'Sou o dono, quanto custa ter isso?']);
+      })
+      .catch(function(){
+        digitando(false);
+        bolha('Opa, a conexão falhou. Tenta de novo?', 'sis');
+      })
+      .finally(function(){ ocupado = false; });
+  }
+
+  $('enviar').onclick = function(){ enviar($('campo').value); };
+  $('campo').addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); enviar($('campo').value); } });
+
+  // gravação de áudio
+  var gravador = null, pedacos = [], faixa = null, limite = null;
+  function tipoAudio(){
+    var t = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'];
+    for (var i = 0; i < t.length; i++) if (window.MediaRecorder && MediaRecorder.isTypeSupported(t[i])) return t[i];
+    return '';
+  }
+  async function alternarGravacao(){
+    if (!dados || ocupado) return;
+    if (gravador && gravador.state === 'recording') { gravador.stop(); return; }
+    if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder)) { bolha('Seu navegador não grava áudio aqui. Pode digitar 🙂', 'sis'); return; }
+    try { faixa = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+    catch(e){ bolha('Precisa liberar o microfone pra mandar áudio.', 'sis'); return; }
+    var t = tipoAudio();
+    gravador = t ? new MediaRecorder(faixa, { mimeType: t }) : new MediaRecorder(faixa);
+    pedacos = [];
+    gravador.ondataavailable = function(e){ if (e.data.size) pedacos.push(e.data); };
+    gravador.onstop = function(){
+      clearTimeout(limite);
+      $('mic').classList.remove('gravando');
+      $('status').textContent = 'online';
+      faixa.getTracks().forEach(function(x){ x.stop(); });
+      var blob = new Blob(pedacos, { type: gravador.mimeType || 'audio/webm' });
+      if (blob.size < 1500) return;
+      var leitor = new FileReader();
+      leitor.onloadend = function(){ enviar('', String(leitor.result).split(',')[1], (gravador.mimeType || 'audio/webm').split(';')[0]); };
+      leitor.readAsDataURL(blob);
+    };
+    gravador.start();
+    $('mic').classList.add('gravando');
+    $('status').textContent = 'gravando áudio... toque de novo pra enviar';
+    limite = setTimeout(function(){ if (gravador.state === 'recording') gravador.stop(); }, 30000);
+  }
+  $('mic').onclick = alternarGravacao;
+
+  // reveal on scroll
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }); }, { threshold: .15 });
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
