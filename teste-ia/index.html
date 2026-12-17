@@ -304,6 +304,20 @@ footer a{color:var(--gold-light)}
   if (q.get('t')) $('tipo').value = q.get('t').slice(0, 80);
   if (q.get('c')) $('cidade').value = q.get('c').slice(0, 60);
 
+  // demonstrações de clientes reais (?demo=mangiare): o servidor usa o cardápio e os preços verdadeiros
+  var DEMOS = {
+    mangiare: { negocio: 'Mangiare Ristorante', tipo: 'restaurante italiano', cidade: 'Uberaba' },
+    valhalla: { negocio: 'Valhalla Barber Shop', tipo: 'barbearia', cidade: 'Cuiabá' }
+  };
+  var demo = (q.get('demo') || '').toLowerCase();
+  if (!DEMOS[demo]) demo = '';
+  if (demo) {
+    $('negocio').value = DEMOS[demo].negocio;
+    $('tipo').value = DEMOS[demo].tipo;
+    $('cidade').value = DEMOS[demo].cidade;
+    $('maisBtn').style.display = 'none';
+  }
+
   $('maisBtn').onclick = function(){ $('detalhesBox').classList.toggle('on'); };
   $('travaBtn').onclick = function(){ $('negocio').focus(); $('negocio').scrollIntoView({behavior:'smooth', block:'center'}); };
   $('subirBtn').onclick = function(e){ e.preventDefault(); $('negocio').focus(); $('form').scrollIntoView({behavior:'smooth', block:'center'}); };
@@ -379,7 +393,8 @@ footer a{color:var(--gold-light)}
     var n = $('negocio').value.trim();
     if (n.length < 2) { $('erro').textContent = 'Digite o nome do seu negócio.'; $('negocio').focus(); return; }
     $('erro').textContent = '';
-    dados = { negocio: n, tipo: $('tipo').value.trim(), cidade: $('cidade').value.trim(), detalhes: $('detalhes').value.trim() };
+    if (demo && n !== DEMOS[demo].negocio) demo = '';
+    dados = { demo: demo, negocio: n, tipo: $('tipo').value.trim(), cidade: $('cidade').value.trim(), detalhes: $('detalhes').value.trim() };
     historico = []; enviadas = 0;
     sessao = 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
     $('msgs').innerHTML = '';
@@ -389,14 +404,20 @@ footer a{color:var(--gold-light)}
     $('cont').textContent = 'IA ativa';
     $('trava').classList.add('off');
     ['campo','mic','enviar'].forEach(function(id){ $(id).disabled = false; });
-    bolha('Você agora é o CLIENTE. O atendente é da ' + n + '. Pergunte preço, marque horário ou mande um áudio.', 'sis');
-    var oi = 'Oi! Aqui é da ' + n + ' 😊 Como posso te ajudar?';
+    bolha('Você agora é o CLIENTE. Quem atende é a IA de ' + n + '. Pergunte preço, marque horário ou mande um áudio.', 'sis');
+    var oi = 'Oi! Aqui é o atendimento de ' + n + ' 😊 Como posso te ajudar?';
     historico.push({ role: 'assistant', content: oi });
     setTimeout(function(){ bolha(oi, 'bot'); }, 350);
-    chips(['Quanto custa?', 'Vocês abrem hoje?', 'Quero fazer um pedido', 'Tem horário amanhã?', 'Sou o dono, como coloco isso no meu WhatsApp?']);
+    var CHIPS_DEMO = {
+      mangiare: ['Tem promoção hoje?', 'Quero reservar uma mesa', 'Quero pedir delivery', 'Vocês abrem segunda?', 'Mandar áudio 🎤'],
+      valhalla: ['Quanto fica corte e barba?', 'Tem horário amanhã?', 'Abre domingo?', 'Quanto é o platinado?', 'Mandar áudio 🎤']
+    };
+    chips(CHIPS_DEMO[demo] || ['Quanto custa?', 'Vocês abrem hoje?', 'Quero fazer um pedido', 'Tem horário amanhã?', 'Sou o dono, como coloco isso no meu WhatsApp?']);
     if (window.innerWidth < 900) $('msgs').closest('.fone-wrap').scrollIntoView({behavior:'smooth', block:'start'});
     else $('campo').focus();
   };
+
+  if (demo) setTimeout(function(){ $('form').requestSubmit(); }, 300);
 
   function enviar(texto, audio, mime){
     if (ocupado || !dados) return;
@@ -406,7 +427,7 @@ footer a{color:var(--gold-light)}
     var minha = audio ? bolha('🎤 Áudio enviado', 'eu') : bolha(texto, 'eu');
     $('campo').value = '';
     digitando(true);
-    var corpo = { sessao: sessao, negocio: dados.negocio, tipo: dados.tipo, cidade: dados.cidade, detalhes: dados.detalhes, mensagem: texto, historico: historico.slice(-12) };
+    var corpo = { sessao: sessao, demo: dados.demo || '', negocio: dados.negocio, tipo: dados.tipo, cidade: dados.cidade, detalhes: dados.detalhes, mensagem: texto, historico: historico.slice(-12) };
     if (audio) { corpo.audio = audio; corpo.mimeType = mime; }
     fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) })
       .then(function(r){ return r.json(); })
@@ -419,7 +440,7 @@ footer a{color:var(--gold-light)}
         enviadas++;
         if (typeof d.restantes === 'number' && d.restantes > 0) $('cont').textContent = d.restantes + ' msgs';
         if (d.mostrarWhats || d.querZebubit || enviadas >= 3) mostrarCTA();
-        if (enviadas === 1) chips(['Mandar áudio 🎤', 'Aceita Pix?', 'Faz entrega?', 'Sou o dono, quanto custa ter isso?']);
+        if (enviadas === 1 && !dados.demo) chips(['Mandar áudio 🎤', 'Aceita Pix?', 'Faz entrega?', 'Sou o dono, quanto custa ter isso?']);
       })
       .catch(function(){
         digitando(false);
