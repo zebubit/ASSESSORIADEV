@@ -1,6 +1,9 @@
 /* Traduções EN/ES da página /certificados (usado por /assets/zb-lang.js) */
 window.ZB_PAGE = {
  "en": {
+  "Marketing digital": "Digital marketing",
+  "1 certificado · 2023": "1 certificate · 2023",
+  "Concluído em 2023 em uma conta anterior do Coursera, sem verificação online.": "Completed in 2023 on a previous Coursera account, no online verification.",
   "Ver o perfil completo de Dione Folador": "See Dione Folador's full profile",
   "Buscar por curso ou tema": "Search by course or topic",
   "Todos": "All",
@@ -84,6 +87,9 @@ window.ZB_PAGE = {
   "Formação de Dione Folador, sócio-administrador da Zebubit: certificado profissional Google Cybersecurity, certificados oficiais da Anthropic em inteligência artificial aplicada a negócios, OSINT e acesso aprovado à API oficial do Google Business Profile.": "Credentials of Dione Folador, managing partner of Zebubit: Google Cybersecurity Professional Certificate, official Anthropic certificates in artificial intelligence applied to business, OSINT, plus approved access to the official Google Business Profile API."
  },
  "es": {
+  "Marketing digital": "Marketing digital",
+  "1 certificado · 2023": "1 certificado · 2023",
+  "Concluído em 2023 em uma conta anterior do Coursera, sem verificação online.": "Concluido en 2023 en una cuenta anterior de Coursera, sin verificación en línea.",
   "Ver o perfil completo de Dione Folador": "Ver el perfil completo de Dione Folador",
   "Buscar por curso ou tema": "Buscar por curso o tema",
   "Todos": "Todos",
