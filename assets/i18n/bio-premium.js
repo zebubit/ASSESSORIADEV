@@ -1,6 +1,7 @@
 /* Traduções EN/ES da página /bio-premium (usado por /assets/zb-lang.js) */
 window.ZB_PAGE = {
  "en": {
+  "de R$ 300": "was R$ 300",
   "Azul-noite e dourado, em Uberaba.": "Midnight blue and gold, in Uberaba.",
   "Estética a laser": "Laser aesthetics",
   "Rosa delicado, com cada serviço.": "Soft pink, with every service.",
@@ -104,7 +105,7 @@ window.ZB_PAGE = {
   "Dra. Marcela Hercos": "Dra. Marcela Hercos",
   "Acolhedor e profissional.": "Warm and professional.",
   "Gostou do que viu?": "Like what you see?",
-  "A sua bio pode ficar pronta em 48 horas, por <strong style=\"color:var(--gold);\">R$247</strong>.": "Your bio can be ready in 48 hours, for <strong style=\"color:var(--gold);\">R$247</strong>.",
+  "A sua bio pode ficar pronta em 48 horas. De <s>R$300</s> por <strong style=\"color:var(--gold);\">R$247</strong>.": "Your bio can be ready in 48 hours. Was <s>R$300</s>, now <strong style=\"color:var(--gold);\">R$247</strong>.",
   "Garantir a minha por R$247": "Get mine for R$247",
   "Simples assim": "That simple",
   "Como funciona em <em>3 passos</em>.": "How it works in <em>3 steps</em>.",
@@ -207,6 +208,7 @@ window.ZB_PAGE = {
   "Bio Dra. Marcela Hercos": "Dra. Marcela Hercos bio"
  },
  "es": {
+  "de R$ 300": "de R$ 300",
   "Azul-noite e dourado, em Uberaba.": "Azul noche y dorado, en Uberaba.",
   "Estética a laser": "Estética láser",
   "Rosa delicado, com cada serviço.": "Rosa delicado, con cada servicio.",
@@ -310,7 +312,7 @@ window.ZB_PAGE = {
   "Dra. Marcela Hercos": "Dra. Marcela Hercos",
   "Acolhedor e profissional.": "Acogedor y profesional.",
   "Gostou do que viu?": "¿Te gustó lo que viste?",
-  "A sua bio pode ficar pronta em 48 horas, por <strong style=\"color:var(--gold);\">R$247</strong>.": "Tu bio puede estar lista en 48 horas, por <strong style=\"color:var(--gold);\">R$247</strong>.",
+  "A sua bio pode ficar pronta em 48 horas. De <s>R$300</s> por <strong style=\"color:var(--gold);\">R$247</strong>.": "Tu bio puede estar lista en 48 horas. De <s>R$300</s> por <strong style=\"color:var(--gold);\">R$247</strong>.",
   "Garantir a minha por R$247": "Asegurar la mía por R$247",
   "Simples assim": "Así de simple",
   "Como funciona em <em>3 passos</em>.": "Cómo funciona en <em>3 pasos</em>.",

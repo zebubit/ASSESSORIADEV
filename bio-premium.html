@@ -130,6 +130,7 @@ section{padding:100px 60px;position:relative;}
 .price-card{max-width:520px;margin:0 auto;background:var(--dark);border:1px solid var(--gold);border-radius:16px;padding:48px 40px;position:relative;box-shadow:0 0 50px rgba(201,168,76,.12);}
 .price-label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
 .price-name{font-family:'Playfair Display',serif;font-size:34px;font-weight:900;letter-spacing:-.02em;margin-bottom:18px;}
+.price-old{font-size:18px;color:var(--text-muted);text-decoration:line-through;display:block;line-height:1.2;}
 .price-now{font-family:'Playfair Display',serif;font-size:64px;font-weight:900;color:var(--gold);letter-spacing:-.02em;line-height:1;margin-top:4px;}
 .price-now small{font-size:16px;color:var(--text-muted);font-weight:400;font-family:'DM Sans',sans-serif;}
 .price-pix{font-size:13px;color:var(--text-muted);margin-top:8px;}
@@ -295,6 +296,7 @@ footer{background:var(--dark2);padding:60px;text-align:center;border-top:1px sol
   </div>
   <aside class="hero-pay">
     <span class="hp-kicker">Link da bio premium</span>
+    <span class="price-old">de R$ 300</span>
     <div><span class="hp-price"><small>R$</small>247</span></div>
     <span class="hp-sub">à vista no Pix · pagamento único, sem mensalidade</span>
     <button type="button" class="hp-pix" onclick="openPix()">⚡ Pagar com Pix agora</button>
@@ -401,15 +403,6 @@ footer{background:var(--dark2);padding:60px;text-align:center;border-top:1px sol
       </div>
     </div>
     <div class="showcase-card">
-      <div class="showcase-img"><img src="bio-premium-img/evelyn-dez26.webp" alt="Bio Evelyn Aguirre" loading="lazy"></div>
-      <div class="showcase-body">
-        <span class="showcase-pill">Massoterapia</span>
-        <div class="showcase-name">Evelyn Aguirre</div>
-        <div class="showcase-desc">Lilás, calma e acolhedora.</div>
-        <a href="https://evelynaguirre.com/bio" target="_blank" class="showcase-link">Abrir bio →</a>
-      </div>
-    </div>
-    <div class="showcase-card">
       <div class="showcase-img"><img src="bio-premium-img/acquastilo-dez26.webp" alt="Bio Acqua Stilo" loading="lazy"></div>
       <div class="showcase-body">
         <span class="showcase-pill">Natação</span>
@@ -434,15 +427,6 @@ footer{background:var(--dark2);padding:60px;text-align:center;border-top:1px sol
         <div class="showcase-name">Barbearia Savana</div>
         <div class="showcase-desc">Azul-noite e dourado, em Uberaba.</div>
         <a href="https://biovenda.app.br/savana" target="_blank" class="showcase-link">Abrir bio →</a>
-      </div>
-    </div>
-    <div class="showcase-card">
-      <div class="showcase-img"><img src="bio-premium-img/nathalia-dez26.webp" alt="Bio Nathalia Massignan" loading="lazy"></div>
-      <div class="showcase-body">
-        <span class="showcase-pill">Estética a laser</span>
-        <div class="showcase-name">Nathalia Massignan</div>
-        <div class="showcase-desc">Rosa delicado, com cada serviço.</div>
-        <a href="https://biovenda.app.br/nathaliamassignan" target="_blank" class="showcase-link">Abrir bio →</a>
       </div>
     </div>
     <div class="showcase-card">
@@ -532,7 +516,7 @@ footer{background:var(--dark2);padding:60px;text-align:center;border-top:1px sol
 <!-- CTA INTERMEDIÁRIO -->
 <section style="padding:64px 60px;text-align:center;background:var(--dark);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
   <h2 class="section-h" style="margin:0 auto 10px;font-size:clamp(26px,4vw,42px);">Gostou do que viu?</h2>
-  <p class="section-desc" style="margin:0 auto 30px;">A sua bio pode ficar pronta em 48 horas, por <strong style="color:var(--gold);">R$247</strong>.</p>
+  <p class="section-desc" style="margin:0 auto 30px;">A sua bio pode ficar pronta em 48 horas. De <s>R$300</s> por <strong style="color:var(--gold);">R$247</strong>.</p>
   <a href="#" class="btn-buy" data-buy style="display:inline-block;max-width:440px;">Garantir a minha por R$247</a>
 </section>
 
@@ -579,6 +563,7 @@ footer{background:var(--dark2);padding:60px;text-align:center;border-top:1px sol
   <div class="price-card">
     <div class="price-label">Link da Bio Premium</div>
     <div class="price-name">Pronta em 48h</div>
+    <span class="price-old">de R$ 300</span>
     <div class="price-now">R$ 247<small> à vista</small></div>
     <div class="price-pix">no Pix · pagamento único, sem mensalidade</div>
 
